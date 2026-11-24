@@ -108,6 +108,45 @@ main .ask-ingredion-banner-container>div {
     }
 }
 
+@media (1025px <= width <= 1439px) {
+    .ask-ingredion-banner {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .ask-ingredion-banner>div {
+        flex-wrap: no-wrap;
+        justify-content: center;
+        gap: 8px 16px;
+    }
+
+    .ask-ingredion-banner>div>div:first-child {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .ask-ingredion-banner>div>div:first-child p {
+        display: flex;
+        font-size: 14px;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .ask-ingredion-banner>div>div:nth-child(2),
+    .ask-ingredion-banner>div>div:nth-child(3) {
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .ask-ingredion-banner a.button,
+    .ask-ingredion-banner a {
+        min-width: 0;
+        min-height: 32px;
+        padding: 5px 8px;
+        font-size: 13px;
+    }
+}
+
 @media (max-width: 768px) {
     .ask-ingredion-banner>div {
         display: grid;
