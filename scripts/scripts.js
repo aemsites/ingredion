@@ -98,7 +98,6 @@ async function decorateAlternateLink() {
       link.hreflang = selectedLink.hreflang;
       link.href = selectedLink.href;
       document.head.appendChild(link);
-      alert(selectedLink.hreflang);
     }
   } catch (err) {
     // silently ignore if DOM is not available or other error
