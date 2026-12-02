@@ -59,7 +59,7 @@ async function decorateAlternateLink() {
       },
       'kerr': {
         hreflang: 'en-US',
-        href: 'https://www.ingredion.com/emea/en-US/company/careers',
+        href: 'https://www.ingredion.com/na/en-US/company/careers',
       },
       'en-sg': {
         hreflang: 'en-SG',
