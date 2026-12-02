@@ -48,62 +48,57 @@ function addFavicon() {
 }
 async function decorateAlternateLink() {
   try {
-    const selector1 = 'link[rel="alternate"][hreflang="en-US"][href="https://www.ingredion.com/na/en-us/company/careers"]';
-    const selector2 = 'link[rel="alternate"][hreflang="en-UK"][href="https://www.ingredion.com/emea/en-uk/company/careers"]';
-    const selector3 = 'link[rel="alternate"][hreflang="en-SG"][href="https://www.ingredion.com/apac/en-sg/company/careers"]';
-    const selector4 = 'link[rel="alternate"][hreflang="es-MX"][href="https://www.ingredion.com/na/es-mx/compania/carrera"]';
-    const selector5 = 'link[rel="alternate"][hreflang="es-CO"][href="https://www.ingredion.com/sa/es-co/nuestra-compania/carreras"]';
-    const selector6 = 'link[rel="alternate"][hreflang="pt-BR"][href="https://www.ingredion.com/sa/pt-br/institucional/carreiras-na-ingredion"]';
-    const selector7 = 'link[rel="alternate"][hreflang="ja-JP"][href="https://www.ingredion.com/apac/ja-jp/company/careers"]';
+    const alternateLinks = {
+      'en-us': {
+        hreflang: 'en-US',
+        href: 'https://www.ingredion.com/na/en-us/company/careers',
+      },
+      'en-uk': {
+        hreflang: 'en-UK',
+        href: 'https://www.ingredion.com/emea/en-uk/company/careers',
+      },
+      'kerr': {
+        hreflang: 'en-US',
+        href: 'https://www.ingredion.com/emea/en-US/company/careers',
+      },
+      'en-sg': {
+        hreflang: 'en-SG',
+        href: 'https://www.ingredion.com/apac/en-sg/company/careers',
+      },
+      'es-mx': {
+        hreflang: 'es-MX',
+        href: 'https://www.ingredion.com/na/es-mx/compania/carrera',
+      },
+      'es-co': {
+        hreflang: 'es-CO',
+        href: 'https://www.ingredion.com/sa/es-co/nuestra-compania/carreras',
+      },
+      'pt-br': {
+        hreflang: 'pt-BR',
+        href: 'https://www.ingredion.com/sa/pt-br/institucional/carreiras-na-ingredion',
+      },
+      'ja-jp': {
+        hreflang: 'ja-JP',
+        href: 'https://www.ingredion.com/apac/ja-jp/company/careers',
+      },
+    };
+    const [, locale] = getRegionLocale();
+    const selectedLink = alternateLinks[locale.toLowerCase()];
+    const configuredHreflangs = new Set(
+      Object.values(alternateLinks).map(({ hreflang }) => hreflang.toLowerCase()),
+    );
 
-    if (!document.head.querySelector(selector1)) {
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
+      if (configuredHreflangs.has(link.hreflang.toLowerCase())) link.remove();
+    });
+
+    if (selectedLink) {
       const link = document.createElement('link');
       link.rel = 'alternate';
-      link.hreflang = 'en-US';
-      link.href = 'https://www.ingredion.com/na/en-us/company/careers';
+      link.hreflang = selectedLink.hreflang;
+      link.href = selectedLink.href;
       document.head.appendChild(link);
-    }
-    if (!document.head.querySelector(selector2)) {
-      const link = document.createElement('link');
-      link.rel = 'alternate';
-      link.hreflang = 'en-UK';
-      link.href = 'https://www.ingredion.com/emea/en-uk/company/careers';
-      document.head.appendChild(link);
-    }
-    if (!document.head.querySelector(selector3)) {
-      const link = document.createElement('link');
-      link.rel = 'alternate';
-      link.hreflang = 'en-SG';
-      link.href = 'https://www.ingredion.com/apac/en-sg/company/careers';
-      document.head.appendChild(link);
-    }
-    if (!document.head.querySelector(selector4)) {
-      const link = document.createElement('link');
-      link.rel = 'alternate';
-      link.hreflang = 'es-MX';
-      link.href = 'https://www.ingredion.com/na/es-mx/compania/carrera';
-      document.head.appendChild(link);
-    }
-    if (!document.head.querySelector(selector5)) {
-      const link = document.createElement('link');
-      link.rel = 'alternate';
-      link.hreflang = 'es-CO';
-      link.href = 'https://www.ingredion.com/sa/es-co/nuestra-compania/carreras';
-      document.head.appendChild(link);
-    }
-    if (!document.head.querySelector(selector6)) {
-      const link = document.createElement('link');
-      link.rel = 'alternate';
-      link.hreflang = 'pt-BR';
-      link.href = 'https://www.ingredion.com/sa/pt-br/institucional/carreiras-na-ingredion';
-      document.head.appendChild(link);
-    }
-    if (!document.head.querySelector(selector7)) {
-      const link = document.createElement('link');
-      link.rel = 'alternate';
-      link.hreflang = 'ja-JP';
-      link.href = 'https://www.ingredion.com/apac/ja-jp/company/careers';
-      document.head.appendChild(link);
+      alert(selectedLink.hreflang);
     }
   } catch (err) {
     // silently ignore if DOM is not available or other error
@@ -271,7 +266,22 @@ export async function loadTemplate(doc, templateName) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  const locale = window.location.pathname.toLowerCase().split('/').filter(Boolean)[1];
+  const languageMap = {
+    'en-us': 'en-US',
+    'es-mx': 'es-MX',
+    'en-gb': 'en-GB',
+    'en-uk': 'en-UK',
+    'pt-br': 'pt-BR',
+    'es-co': 'es-CO',
+    'es-ar': 'es-AR',
+    'en-sg': 'en-SG',
+    'ja-jp': 'ja-JP',
+    'sc-cn': 'zh-CN',
+    'en-au': 'en-AU',
+    'kerr': 'en-US',
+  };
+  if (languageMap[locale]) document.documentElement.lang = languageMap[locale];
   decorateTemplateAndTheme();
   decorateAlternateLink();
   const templateName = getMetadata('template');
