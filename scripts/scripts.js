@@ -73,6 +73,10 @@ async function decorateAlternateLink() {
         hreflang: 'es-CO',
         href: 'https://www.ingredion.com/sa/es-co/nuestra-compania/carreras',
       },
+      'es-ar': {
+        hreflang: 'es-AR',
+        href: 'https://www.ingredion.com/sa/es-ar/nuestra-compania/carreras',
+      },
       'pt-br': {
         hreflang: 'pt-BR',
         href: 'https://www.ingredion.com/sa/pt-br/institucional/carreiras-na-ingredion',
@@ -80,6 +84,10 @@ async function decorateAlternateLink() {
       'ja-jp': {
         hreflang: 'ja-JP',
         href: 'https://www.ingredion.com/apac/ja-jp/company/careers',
+      },
+      'sc-cn': {
+        hreflang: 'sc-CN',
+        href: 'https://www.ingredion.com/apac/sc-cn/company/careers',
       },
     };
     const [, locale] = getRegionLocale();
@@ -276,7 +284,7 @@ async function loadEager(doc) {
     'es-ar': 'es-AR',
     'en-sg': 'en-SG',
     'ja-jp': 'ja-JP',
-    'sc-cn': 'zh-CN',
+    'sc-cn': 'sc-CN',
     'en-au': 'en-AU',
     'kerr': 'en-US',
   };
