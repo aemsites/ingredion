@@ -49,46 +49,16 @@ function addFavicon() {
 async function decorateAlternateLink() {
   try {
     const alternateLinks = {
-      'en-us': {
-        hreflang: 'en-US',
-        href: 'https://www.ingredion.com/na/en-us/company/careers',
-      },
-      'en-uk': {
-        hreflang: 'en-UK',
-        href: 'https://www.ingredion.com/emea/en-uk/company/careers',
-      },
-      'kerr': {
-        hreflang: 'en-US',
-        href: 'https://www.ingredion.com/na/en-US/company/careers',
-      },
-      'en-sg': {
-        hreflang: 'en-SG',
-        href: 'https://www.ingredion.com/apac/en-sg/company/careers',
-      },
-      'es-mx': {
-        hreflang: 'es-MX',
-        href: 'https://www.ingredion.com/na/es-mx/compania/carrera',
-      },
-      'es-co': {
-        hreflang: 'es-CO',
-        href: 'https://www.ingredion.com/sa/es-co/nuestra-compania/carreras',
-      },
-      'es-ar': {
-        hreflang: 'es-AR',
-        href: 'https://www.ingredion.com/sa/es-ar/nuestra-compania/carreras',
-      },
-      'pt-br': {
-        hreflang: 'pt-BR',
-        href: 'https://www.ingredion.com/sa/pt-br/institucional/carreiras-na-ingredion',
-      },
-      'ja-jp': {
-        hreflang: 'ja-JP',
-        href: 'https://www.ingredion.com/apac/ja-jp/company/careers',
-      },
-      'sc-cn': {
-        hreflang: 'sc-CN',
-        href: 'https://www.ingredion.com/apac/sc-cn/company/careers',
-      },
+      'en-us': { hreflang: 'en-US' },
+      'en-uk': { hreflang: 'en-UK' },
+      'kerr': { hreflang: 'en-US' },
+      'en-sg': { hreflang: 'en-SG' },
+      'es-mx': { hreflang: 'es-MX' },
+      'es-co': { hreflang: 'es-CO' },
+      'es-ar': { hreflang: 'es-AR' },
+      'pt-br': { hreflang: 'pt-BR' },
+      'ja-jp': { hreflang: 'ja-JP' },
+      'sc-cn': { hreflang: 'sc-CN' },
     };
     const [, locale] = getRegionLocale();
     const selectedLink = alternateLinks[locale.toLowerCase()];
@@ -104,7 +74,7 @@ async function decorateAlternateLink() {
       const link = document.createElement('link');
       link.rel = 'alternate';
       link.hreflang = selectedLink.hreflang;
-      link.href = selectedLink.href;
+      link.href = new URL(window.location.pathname, 'https://www.ingredion.com').href;
       document.head.appendChild(link);
     }
   } catch (err) {
