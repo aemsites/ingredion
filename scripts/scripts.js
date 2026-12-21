@@ -142,6 +142,57 @@ export function decorateLinks(main) {
   });
 }
 
+function isLowerEnvironment() {
+  const { hostname } = window.location;
+  return hostname === 'localhost'
+    || hostname.endsWith('.aem.page')
+    || hostname === 'preview.ingredion.com';
+}
+
+function rewriteProductionLink(link) {
+  const url = new URL(link.href);
+  if (url.origin !== 'https://www.ingredion.com') return;
+
+  url.protocol = window.location.protocol;
+  url.host = window.location.host;
+  link.href = url.href;
+}
+
+function rewriteLinks(root) {
+  if (root.nodeType === Node.ELEMENT_NODE && root.matches('a[href]')) {
+    rewriteProductionLink(root);
+  }
+
+  root.querySelectorAll('a[href]').forEach(rewriteProductionLink);
+}
+
+function watchForProductionLinks() {
+  if (!isLowerEnvironment()) return;
+
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      if (mutation.type === 'attributes') {
+        if (mutation.target.matches('a[href]')) {
+          rewriteProductionLink(mutation.target);
+        }
+      } else {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.ELEMENT_NODE) rewriteLinks(node);
+        });
+      }
+    });
+  });
+
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['href'],
+    childList: true,
+    subtree: true,
+  });
+
+  rewriteLinks(document);
+}
+
 /**
  * Extracts a class name from a string like "Some text [class:some-class]"
  * and returns it with the cleaned text.
@@ -545,4 +596,5 @@ async function loadPage() {
   loadDelayed();
 }
 
+watchForProductionLinks();
 loadPage();
