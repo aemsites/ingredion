@@ -39,6 +39,14 @@ const $originalLogo = a(
 const ingredientQuickSearchFragmentPath = `/${region}/${locale}/fragments/ingredient-finder-quick`;
 const ingredientCategorySearchFragmentPath = `/${region}/${locale}/fragments/ingredient-finder-category`;
 
+function normalizeRegionLinks(container) {
+  container.querySelectorAll('a[href]').forEach((link) => {
+    const url = new URL(link.getAttribute('href'), window.location.href);
+    const pathname = url.pathname.replace(/\.html$/, '').replace(/\/?$/, '/');
+    link.setAttribute('href', `${pathname}${url.search}${url.hash}`);
+  });
+}
+
 function resetDropdownsMobile($header) {
   $header.querySelectorAll('.category .dropdown, .utility .dropdown, .region-language-selector-mobile').forEach((dropdown) => {
     dropdown.style.display = 'none';
@@ -272,6 +280,9 @@ async function buildDropdownsDesktop($header) {
       newDiv.remove();
       return;
     }
+    if (subNavPath.includes('/header/dropdowns/region-selector')) {
+      normalizeRegionLinks(subNavFrag);
+    }
     const $dropDown = div({ class: 'dropdown', role: 'menu' });
     while (subNavFrag.firstElementChild) $dropDown.append(subNavFrag.firstElementChild);
     newDiv.parentElement.append($dropDown);
@@ -438,6 +449,9 @@ async function buildDropdownsMobile($header) {
     if (!subNavFrag) {
       newDiv.remove();
       return;
+    }
+    if (subNavPath.includes('/header/dropdowns/region-selector')) {
+      normalizeRegionLinks(subNavFrag);
     }
 
     const $dropDown = div({ class: 'dropdown' });
