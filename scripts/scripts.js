@@ -117,6 +117,30 @@ async function decorateAlternateLink() {
  */
 export function decorateLinks(main) {
   main.querySelectorAll('a').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (href && !href.startsWith('#') && !/^(mailto:|tel:|javascript:)/i.test(href)) {
+      try {
+        const url = new URL(href, window.location.href);
+        const isIngredionHost = [
+          'ingredion.com',
+          'www.ingredion.com',
+          'preview.ingredion.com',
+          'www.ingredion.us',
+          'www.kerrbyingredion.com',
+        ].includes(url.hostname)
+          || url.hostname.endsWith('.aem.page')
+          || url.hostname.endsWith('.aem.live');
+        if (url.origin === window.location.origin || isIngredionHost) {
+          let { pathname } = url;
+          pathname = pathname.replace(/\.html$/, '');
+          if (/^\/(na|sa|emea|apac)\/[^/]+$/.test(pathname)) pathname += '/';
+          link.setAttribute('href', `${pathname}${url.search}${url.hash}`);
+        }
+      } catch (error) {
+        // Leave malformed or unsupported URLs unchanged.
+      }
+    }
+
     const iconSpan = link.querySelector('span.icon');
     if (iconSpan) {
       const iconImg = link.querySelector('img');
@@ -328,7 +352,7 @@ function addHeroObserver(doc) {
       const rect = section.getBoundingClientRect();
       if (rect.top <= viewportMiddle
         && (!activeSection
-        || section.getBoundingClientRect().top > activeSection.getBoundingClientRect().top)) {
+          || section.getBoundingClientRect().top > activeSection.getBoundingClientRect().top)) {
         activeSection = section;
       }
     });
