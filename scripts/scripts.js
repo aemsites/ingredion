@@ -46,6 +46,38 @@ function addFavicon() {
     document.head.appendChild(link);
   }
 }
+
+function normalizeInternalLinks(container) {
+  const { hostname } = window.location;
+  if (!hostname.endsWith('.aem.page') && !hostname.endsWith('.aem.live')) return;
+
+  container.querySelectorAll('a[href]').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+
+    try {
+      const url = new URL(href, window.location.href);
+      const isIngredionHost = [
+        'ingredion.com',
+        'www.ingredion.com',
+        'preview.ingredion.com',
+        'www.ingredion.us',
+        'www.kerrbyingredion.com',
+      ].includes(url.hostname)
+        || url.hostname.endsWith('.aem.page')
+        || url.hostname.endsWith('.aem.live');
+      if (url.origin === window.location.origin || isIngredionHost) {
+        let { pathname } = url;
+        pathname = pathname.replace(/\.html$/, '');
+        if (/^\/(na|sa|emea|apac)\/[^/]+$/.test(pathname)) pathname += '/';
+        link.setAttribute('href', `${pathname}${url.search}${url.hash}`);
+      }
+    } catch (error) {
+      // Leave malformed or unsupported URLs unchanged.
+    }
+  });
+}
+
 async function decorateAlternateLink() {
   try {
     const selector1 = 'link[rel="alternate"][hreflang="en-US"][href="https://www.ingredion.com/na/en-us/company/careers"]';
@@ -242,6 +274,7 @@ export function decorateMain(main) {
   decorateSections(main);
   decorateBlocks(main);
   decorateLinks(main);
+  normalizeInternalLinks(main);
   addFavicon();
 }
 
