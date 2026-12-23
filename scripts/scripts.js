@@ -361,7 +361,7 @@ function addHeroObserver(doc) {
       const rect = section.getBoundingClientRect();
       if (rect.top <= viewportMiddle
         && (!activeSection
-          || section.getBoundingClientRect().top > activeSection.getBoundingClientRect().top)) {
+        || section.getBoundingClientRect().top > activeSection.getBoundingClientRect().top)) {
         activeSection = section;
       }
     });
