@@ -49,7 +49,7 @@ function addFavicon() {
 
 function normalizeInternalLinks(container) {
   const { hostname } = window.location;
-  if (!hostname.endsWith('.aem.page') && !hostname.endsWith('.aem.live')) return;
+  if (!hostname.endsWith('.aem.page') && !hostname.endsWith('.aem.live') && !hostname.includes('localhost')) return;
 
   container.querySelectorAll('a[href]').forEach((link) => {
     const href = link.getAttribute('href');
